@@ -11,7 +11,7 @@ const anton = Anton({
 console.log("Anton Font Object:", anton);
 
 const hypik = localFont({
-  src: "../fonts/Hypik.otf",
+  src: "../fonts/hypik.otf",
   variable: "--font-hypik", // This creates the CSS variable
 });
 
