@@ -1,12 +1,13 @@
 "use client";
 import dynamic from 'next/dynamic';
-import { motion } from 'framer-motion'; // Added this
+import { motion } from 'framer-motion';
 import Navbar from '../components/Navbar';
 
 // Dynamic imports
 const Hero = dynamic(() => import('../components/Hero'), { ssr: false });
 const About = dynamic(() => import('../components/About'), { ssr: false });
-const Journey = dynamic(() => import('../components/Journey'), { ssr: false });
+const Academic = dynamic(() => import('../components/Academic'), { ssr: false });
+const Career = dynamic(() => import('../components/Career'), { ssr: false });
 const Projects = dynamic(() => import('../components/Projects'), { ssr: false });
 const TechStack = dynamic(() => import('../components/TechStack'), { ssr: false });
 const Footer = dynamic(() => import('../components/Footer'), { ssr: false });
@@ -37,8 +38,13 @@ export default function Home() {
         <About />
       </FadeWrapper>
 
+      {/* Taruh Academic di atas dan Career langsung di bawahnya */}
       <FadeWrapper>
-        <Journey />
+        <Academic />
+      </FadeWrapper>
+
+      <FadeWrapper>
+        <Career />
       </FadeWrapper>
 
       <FadeWrapper>
@@ -50,4 +56,4 @@ export default function Home() {
       <Footer />
     </main>
   );
-} 
+}

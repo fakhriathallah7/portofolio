@@ -1,115 +1,108 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&display=swap');
-
+ 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-/* Added global smooth scrolling and offset for the fixed navbar */
+ 
 html {
   scroll-behavior: smooth !important;
-  /* Adjust this value (70px) to match the height of your Navbar */
   scroll-padding-top: 70px;
 }
-
+ 
 body {
   margin: 0;
   padding: 0;
-  background-color: #000;
+  background-color: #f5f5f0;
+  overflow-x: hidden;
 }
-
-/* Your custom trapezoid nav */
+ 
+/* --- RESPONSIVE TRAPEZOID NAV --- */
 .nav-trapezoid {
-  background-color: #000000 !important; 
-  clip-path: polygon(0 0, 100% 0, 95% 100%, 5% 100%);
-  min-width: 750px; 
+  background-color: #000000 !important;
   height: 70px;
   display: flex;
   justify-content: center;
   align-items: center;
   box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  width: 100%;
 }
-
+ 
+@media (min-width: 768px) {
+  .nav-trapezoid {
+    clip-path: polygon(0 0, 100% 0, 95% 100%, 5% 100%);
+    min-width: 750px;
+    width: auto;
+  }
+}
+ 
 .nav-trapezoid a {
   color: #ffffff !important;
-  font-family: inherit; /* This forces it to look at the 'font-anton' class */
+  font-family: inherit;
 }
-
+ 
+/* --- ANIMATIONS --- */
 @keyframes custom-pulse {
   0%, 100% { opacity: 1; }
-  50% { opacity: 0.3; }
+  50%       { opacity: 0.3; }
 }
-
 .animate-custom-pulse {
   animation: custom-pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
-
+ 
 @keyframes custom-breath {
   0%, 100% { opacity: 0.2; transform: scale(1); }
-  50% { opacity: 0.6; transform: scale(1.1); }
+  50%       { opacity: 0.6; transform: scale(1.1); }
 }
-
 .breathing-glow {
   animation: custom-breath 4s ease-in-out infinite;
 }
-
-/* Custom parallelogram shapes */
-.clip-path-left {
-  clip-path: polygon(0 0, 100% 0, 85% 100%, 0% 100%);
-}
-
-.clip-path-button {
-  clip-path: polygon(15% 0, 100% 0, 85% 100%, 0% 100%);
-}
-
-/* The large left-side banner */
-.clip-path-about-left {
-  clip-path: polygon(0 0, 100% 0, 85% 100%, 0% 100%);
-}
-
-/* The Download CV button (reversed slant to match design) */
-.clip-path-cv-button {
-  clip-path: polygon(0 0, 100% 0, 85% 100%, 15% 100%);
-}
-
+ 
+/* --- CLIP PATHS & SHAPES --- */
+.clip-path-left        { clip-path: polygon(0 0, 100% 0, 85% 100%, 0% 100%); }
+.clip-path-button      { clip-path: polygon(15% 0, 100% 0, 85% 100%, 0% 100%); }
+.clip-path-about-left  { clip-path: polygon(0 0, 100% 0, 85% 100%, 0% 100%); }
+.clip-path-cv-button   { clip-path: polygon(0 0, 100% 0, 85% 100%, 15% 100%); }
+ 
 .about-main-shape {
   background-color: #000;
   clip-path: polygon(0 0, 80% 0, 100% 100%, 0% 100%);
   -webkit-clip-path: polygon(0 0, 80% 0, 100% 100%, 0% 100%);
 }
-
+ 
+/* On mobile, remove parallelogram shape from about section */
+@media (max-width: 767px) {
+  .about-main-shape {
+    clip-path: none !important;
+    -webkit-clip-path: none !important;
+  }
+}
+ 
 .about-social-btn {
   background-color: #fff;
   clip-path: polygon(15% 0, 100% 0, 85% 100%, 0% 100%);
   -webkit-clip-path: polygon(15% 0, 100% 0, 85% 100%, 0% 100%);
 }
-
+ 
 .about-cv-btn {
   background-color: #000;
   clip-path: polygon(10% 0, 100% 0, 90% 100%, 0% 100%);
   -webkit-clip-path: polygon(10% 0, 100% 0, 90% 100%, 0% 100%);
 }
-
+ 
 .font-montserrat {
   font-family: 'Montserrat', sans-serif !important;
 }
-
+ 
+/* --- JOURNEY / TIMELINE CARDS --- */
+.journey-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
 .journey-card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-4px);
 }
-
-.custom-scrollbar::-webkit-scrollbar {
-  width: 6px;
-}
-
-.custom-scrollbar::-webkit-scrollbar-track {
-  background: #000;
-}
-
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background: #444;
-  border-radius: 10px;
-}
-
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #666;
-}
+ 
+/* --- SCROLLBAR --- */
+.custom-scrollbar::-webkit-scrollbar       { width: 6px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: #000; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: #444; border-radius: 10px; }
+.custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #666; }
